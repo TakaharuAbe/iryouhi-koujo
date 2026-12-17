@@ -6,28 +6,32 @@
 <title>医療費控除シミュレーション</title>
 <style>
 body{margin:0;background:#fff}
-#mds{--main:#1f7a8c;--bg:#f2f8f9;--line:#cfe0e4;--text:#243238;max-width:640px;margin:0 auto;padding:24px 16px;color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;text-align:left}
+#mds{--main:#194745;--bg:#E7ECEC;--line:#c3cfcf;--text:#2b3333;max-width:640px;margin:0 auto;padding:24px 16px;color:var(--text);font:16px/1.8 "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-break:strict;word-break:auto-phrase;text-wrap:pretty;text-align:left}
 #mds *{box-sizing:border-box}
-#mds h1{font-size:1.5rem;margin:0 0 8px;color:var(--main)}
-#mds h2{font-size:1.1rem;margin:28px 0 8px;border-left:4px solid var(--main);padding-left:10px}
-#mds .card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+#mds h1,#mds h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600}
+#mds h1{font-size:1.5rem;margin:0 0 8px;color:var(--main);letter-spacing:.05em}
+#mds h2{font-size:1.1rem;margin:32px 0 8px;border-bottom:1px solid var(--main);padding-bottom:6px;color:var(--main)}
+#mds .card{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:16px;margin-top:12px}
 #mds label{display:block;font-weight:600;margin-top:12px}
 #mds label:first-child{margin-top:0}
 #mds .hint{display:block;font-weight:400;font-size:.8rem;color:#5b6c73}
-#mds input[type=text],#mds select{width:100%;font-size:1rem;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+#mds input[type=text],#mds select{width:100%;font-size:1rem;padding:10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--text)}
 #mds input[type=text]{text-align:right}
 #mds .unit{display:flex;align-items:center;gap:8px}
 #mds .check{font-weight:400;display:flex;gap:8px;align-items:center}
 #mds .tabs{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-#mds .tabs button{flex:1;min-width:200px;padding:10px;border:1px solid var(--main);border-radius:8px;background:#fff;color:var(--main);font-size:.9rem;cursor:pointer}
+#mds .tabs button{flex:1;min-width:200px;padding:10px;border:1px solid var(--main);border-radius:4px;background:#fff;color:var(--main);font-size:.9rem;cursor:pointer}
 #mds .tabs button[aria-pressed=true]{background:var(--main);color:#fff}
-#mds .result{background:var(--main);color:#fff;border-radius:12px;padding:20px;margin-top:20px;text-align:center}
+#mds .result{background:var(--main);color:#fff;border-radius:4px;padding:20px;margin-top:20px;text-align:center}
 #mds .big{font-size:2.2rem;font-weight:700;line-height:1.3}
 #mds table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
 #mds td{padding:6px 4px;border-bottom:1px solid var(--line)}
 #mds td:last-child{text-align:right;white-space:nowrap}
 #mds .note{font-size:.82rem;color:#4d5e65}
 #mds ul{padding-left:1.3em;margin:8px 0}
+#mds .points{font-size:.88rem;line-height:1.9}
+#mds .points li{margin:4px 0}
+#mds .p{display:inline-block}
 #mds [hidden]{display:none!important}
 </style>
 </head>
@@ -74,12 +78,14 @@ body{margin:0;background:#fff}
     <tr><td>翌年度の住民税の軽減</td><td id="r-rt">—</td></tr>
   </table>
 
-  <h2>矯正治療と医療費控除</h2>
-  <ul>
-    <li>成長期のお子さまの不正咬合の矯正など、年齢や目的からみて必要と認められる治療が対象となります。</li>
-    <li>大人の矯正も、噛み合わせの改善など治療上の必要があれば対象となる場合があります。見た目を美しくすることが目的の場合は対象外です。</li>
-    <li>公共交通機関の通院費（小さなお子さまの付添いの方を含む）は対象です。自家用車のガソリン代・駐車場代は対象外です。</li>
-    <li>デンタルローンは、信販会社が立て替えた年の控除対象です。金利・手数料は対象外です。</li>
+  <h2>医療費控除のポイント</h2>
+  <ul class="points">
+    <li><span class="p">成長期のお子さまの不正咬合の矯正など、</span><span class="p">年齢や目的からみて必要と認められる治療が対象となります。</span></li>
+    <li><span class="p">大人の矯正も、</span><span class="p">噛み合わせの改善など治療上の必要があれば</span><span class="p">対象となる場合があります。</span><span class="p">見た目を美しくすることが目的の場合は対象外です。</span></li>
+    <li><span class="p">見た目を美しくすることを目的とする、</span><span class="p">部分矯正の場合は対象外です。</span></li>
+    <li><span class="p">公共交通機関の通院費</span><span class="p">（小さなお子さまの付添いの方を含む）は</span><span class="p">対象です。</span><span class="p">自家用車のガソリン代・駐車場代は対象外です。</span></li>
+    <li><span class="p">デンタルローンは、</span><span class="p">信販会社が立て替えた年の控除対象です。</span><span class="p">金利・手数料は対象外です。</span></li>
+    <li><span class="p">確定申告の際、</span><span class="p">診断書の提出は原則不要ですが、</span><span class="p">必要な場合はお申し出下さい。</span></li>
   </ul>
   <p class="note"><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1128.htm" target="_blank" rel="noopener">国税庁 No.1128（歯の治療費の具体例）</a>／<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm" target="_blank" rel="noopener">No.1120（医療費控除）</a></p>
   <p class="note">※この計算結果は概算であり、実際の金額を保証するものではありません。住宅ローン控除などほかの控除の状況によって変わります。対象になるかどうかや正確な税額は、税務署または税理士にご確認ください。入力した内容はこの端末内で計算され、送信・保存されません。</p>
